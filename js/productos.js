@@ -1,5 +1,5 @@
 // perfumes que hay en la tienda
-var productos = [];
+let productos = [];
 
 // cargar productos desde archivo json
 function cargarProductos() {
@@ -13,24 +13,29 @@ function cargarProductos() {
             crearProductosHTML();
         })
         .catch(function(error) {
-            window.showAlert('error', 'Error', 'No se pudieron cargar los productos');
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'No se pudieron cargar los productos',
+                confirmButtonColor: '#667eea'
+            });
         });
 }
 
 // crear html de productos
 function crearProductosHTML() {
-    var contenedor = document.querySelector('.productos');
+    const contenedor = document.querySelector('.productos');
     contenedor.innerHTML = '';
     
     // crear cada tarjeta de producto
-    for (var i = 0; i < productos.length; i++) {
-        var producto = productos[i];
+    for (let i = 0; i < productos.length; i++) {
+        const producto = productos[i];
         
-        var tarjeta = document.createElement('div');
+        const tarjeta = document.createElement('div');
         tarjeta.classList.add('tarjetas');
         
         // armar el html de la tarjeta
-        var html = '<div class="producto-imagen">';
+        let html = '<div class="producto-imagen">';
         html += '<img src="' + producto.imagen + '" alt="' + producto.nombre + '">';
         html += '<div class="precio-overlay">$' + producto.precio.toLocaleString('es-CL') + '</div>';
         html += '</div>';
@@ -49,7 +54,7 @@ function crearProductosHTML() {
 
 // buscar producto por id
 function buscarProducto(id) {
-    for (var i = 0; i < productos.length; i++) {
+    for (let i = 0; i < productos.length; i++) {
         if (productos[i].id == parseInt(id)) {
             return productos[i];
         }
@@ -59,7 +64,7 @@ function buscarProducto(id) {
 
 // ver si hay stock
 function verificarStock(id) {
-    var producto = buscarProducto(id);
+    const producto = buscarProducto(id);
     if (producto && producto.stock > 0) {
         return true;
     } else {
@@ -69,7 +74,7 @@ function verificarStock(id) {
 
 // restar stock cuando se compra
 function actualizarStock(id, cantidad) {
-    var producto = buscarProducto(id);
+    const producto = buscarProducto(id);
     if (producto) {
         producto.stock = producto.stock - cantidad;
         return true;

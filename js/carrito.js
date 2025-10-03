@@ -1,12 +1,12 @@
 //variables del carrito
-var todosLosProductos = document.querySelector('.productos');
-var contenedorCarrito = document.querySelector('.card-items');
-var precioTotal = document.querySelector('.price-total')
-var cantidadProducto = document.querySelector('.count-product');
+const todosLosProductos = document.querySelector('.productos');
+const contenedorCarrito = document.querySelector('.card-items');
+const precioTotal = document.querySelector('.price-total')
+const cantidadProducto = document.querySelector('.count-product');
 
-var perfumes = [];
-var total = 0;
-var cantidad = 0;
+let perfumes = [];
+let total = 0;
+let cantidad = 0;
 
 //empezar todo
 empezar();
@@ -21,6 +21,13 @@ function empezar(){
     // eventos
     todosLosProductos.addEventListener('click', agregarPerfume);
     contenedorCarrito.addEventListener('click', quitarPerfume);
+    
+    // eventos de los botones del header
+    document.getElementById('cart-icon').addEventListener('click', showCart);
+    document.getElementById('close-btn').addEventListener('click', closeBtn);
+    document.getElementById('btn-limpiar').addEventListener('click', limpiarTodoElCarrito);
+    document.getElementById('btn-finalizar').addEventListener('click', finalizarCompra);
+    document.getElementById('alert-btn').addEventListener('click', closeAlert);
 }
 
 // agregar perfume
@@ -29,35 +36,55 @@ function agregarPerfume(e){
     if (e.target.classList.contains('btn-agregar-cart')) {
         // limite de productos
         if (cantidad >= 10) {
-            window.showAlert('error', 'Carrito Lleno', 'Has alcanzado el limite de productos');
+            Swal.fire({
+                icon: 'error',
+                title: 'Carrito Lleno',
+                text: 'Has alcanzado el limite de productos',
+                confirmButtonColor: '#667eea'
+            });
             return;
         }
         
-        var idProducto = e.target.getAttribute('data-id');
-        var cantidadInput = document.getElementById('cantidad-' + idProducto);
-        var cantidadDeseada = parseInt(cantidadInput.value) || 1;
+        const idProducto = e.target.getAttribute('data-id');
+        const cantidadInput = document.getElementById('cantidad-' + idProducto);
+        const cantidadDeseada = parseInt(cantidadInput.value) || 1;
         
         // validar cantidad
         if (cantidadDeseada <= 0 || cantidadDeseada > 5) {
-            window.showAlert('warning', 'Cantidad no válida', 'La cantidad debe ser entre 1 y 5');
+            Swal.fire({
+                icon: 'warning',
+                title: 'Cantidad no válida',
+                text: 'La cantidad debe ser entre 1 y 5',
+                confirmButtonColor: '#667eea'
+            });
             cantidadInput.value = 1;
             return;
         }
         
-        var producto = buscarProducto(idProducto);
+        const producto = buscarProducto(idProducto);
         
         if (!producto) {
-            window.showAlert('error', 'Error', 'Producto no encontrado');
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Producto no encontrado',
+                confirmButtonColor: '#667eea'
+            });
             return;
         }
         
         if (!verificarStock(idProducto)) {
-            window.showAlert('error', 'Sin Stock', 'No hay suficiente stock disponible');
+            Swal.fire({
+                icon: 'error',
+                title: 'Sin Stock',
+                text: 'No hay suficiente stock disponible',
+                confirmButtonColor: '#667eea'
+            });
             return;
         }
         
         // agregar todo
-        for (var i = 0; i < cantidadDeseada; i++) {
+        for (let i = 0; i < cantidadDeseada; i++) {
             agregarAlCarrito(producto);
         }
         
@@ -69,18 +96,18 @@ function agregarPerfume(e){
 // quitar perfume
 function quitarPerfume(e) {
     if (e.target.classList.contains('delete-product')) {
-        var id = e.target.getAttribute('data-id');
+        const id = e.target.getAttribute('data-id');
         eliminarProducto(id);
     }
     
     // botones + y -
     if (e.target.classList.contains('increase-qty')) {
-        var id = e.target.getAttribute('data-id');
+        const id = e.target.getAttribute('data-id');
         aumentarCantidad(id);
     }
     
     if (e.target.classList.contains('decrease-qty')) {
-        var id = e.target.getAttribute('data-id');
+        const id = e.target.getAttribute('data-id');
         disminuirCantidad(id);
     }
 }
@@ -88,8 +115,8 @@ function quitarPerfume(e) {
 // agregar al carrito
 function agregarAlCarrito(producto) {
     // ver si ya existe
-    var productoExistente = null;
-    for (var i = 0; i < perfumes.length; i++) {
+    let productoExistente = null;
+    for (let i = 0; i < perfumes.length; i++) {
         if (perfumes[i].id === producto.id) {
             productoExistente = perfumes[i];
             break;
@@ -119,7 +146,7 @@ function calcularTotales() {
     total = 0;
     cantidad = 0;
     
-    for (var i = 0; i < perfumes.length; i++) {
+    for (let i = 0; i < perfumes.length; i++) {
         total += perfumes[i].precio * perfumes[i].cantidad;
         cantidad += perfumes[i].cantidad;
     }
@@ -127,9 +154,9 @@ function calcularTotales() {
 
 // sacar producto
 function eliminarProducto(id) {
-    var nombreEliminado = '';
+    let nombreEliminado = '';
     
-    for(var i = 0; i < perfumes.length; i++){
+    for(let i = 0; i < perfumes.length; i++){
         if (perfumes[i].id == id) {
             nombreEliminado = perfumes[i].nombre;
             perfumes.splice(i, 1);
@@ -152,7 +179,7 @@ function eliminarProducto(id) {
 
 // sumar cantidad
 function aumentarCantidad(id) {
-    for(var i = 0; i < perfumes.length; i++){
+    for(let i = 0; i < perfumes.length; i++){
         if (perfumes[i].id == id) {
             perfumes[i].cantidad = perfumes[i].cantidad + 1;
             break;
@@ -165,7 +192,7 @@ function aumentarCantidad(id) {
 
 // restar cantidad
 function disminuirCantidad(id) {
-    for(var i = 0; i < perfumes.length; i++){
+    for(let i = 0; i < perfumes.length; i++){
         if (perfumes[i].id == id) {
             if (perfumes[i].cantidad > 1) {
                 perfumes[i].cantidad = perfumes[i].cantidad - 1;
@@ -188,23 +215,23 @@ function mostrarCarrito(){
     // calcular de nuevo
     calcularTotales();
     
-    for(var i = 0; i < perfumes.length; i++){
-        var perfume = perfumes[i];
+    for(let i = 0; i < perfumes.length; i++){
+        const perfume = perfumes[i];
         
         // revisar que tenga imagen
         if (!perfume.imagen) {
-            var productoCompleto = buscarProducto(perfume.id);
+            const productoCompleto = buscarProducto(perfume.id);
             if (productoCompleto) {
                 perfume.imagen = productoCompleto.imagen;
             }
         }
         
-        var fila = document.createElement('div');
+        const fila = document.createElement('div');
         fila.classList.add('item');
         
         // crear contenido
-        var imagenSrc = perfume.imagen || './images/perfumes/default.jpg';
-        var contenidoHTML = '<div class="item-image">';
+        const imagenSrc = perfume.imagen || './images/perfumes/default.jpg';
+        let contenidoHTML = '<div class="item-image">';
         contenidoHTML += '<img src="' + imagenSrc + '" alt="' + perfume.nombre + '">';
         contenidoHTML += '</div>';
         contenidoHTML += '<div class="item-content">';
@@ -257,75 +284,32 @@ function mostrarReporte() {
 // finalizar compra
 function finalizarCompra() {
     if (perfumes.length === 0) {
-        window.showAlert('warning', 'Carrito Vacío', 'Agrega productos antes de comprar');
+        Swal.fire({
+            icon: 'warning',
+            title: 'Carrito Vacío',
+            text: 'Agrega productos antes de comprar',
+            confirmButtonColor: '#667eea'
+        });
         return;
     }
     
-    var totalFormateado = total.toLocaleString('es-CL');
+    const totalFormateado = total.toLocaleString('es-CL');
     
-    // crear confirmacion personalizada directamente
-    mostrarConfirmacionPersonalizada(totalFormateado);
-}
-
-// mostrar confirmacion personalizada
-function mostrarConfirmacionPersonalizada(totalFormateado) {
-    var ventana = document.getElementById('customAlert');
-    var icono = document.getElementById('alertIcon');
-    var tituloElemento = document.getElementById('alertTitle');
-    var mensajeElemento = document.getElementById('alertMessage');
-    var iconoDiv = icono.parentElement;
-    var contenidoAlerta = document.querySelector('.alert-content');
-    
-    // configurar como pregunta
-    iconoDiv.className = 'alert-icon question';
-    icono.textContent = '?';
-    tituloElemento.textContent = '¿Confirmar compra?';
-    mensajeElemento.textContent = 'Total a pagar: $' + totalFormateado;
-    
-    // ocultar boton original
-    var botonOriginal = document.querySelector('.alert-btn:not(.confirm):not(.cancel)');
-    if (botonOriginal) {
-        botonOriginal.style.display = 'none';
-    }
-    
-    // crear botones de confirmacion
-    var contenedorBotones = document.createElement('div');
-    contenedorBotones.className = 'confirm-buttons';
-    
-    var botonSi = document.createElement('button');
-    botonSi.className = 'alert-btn confirm';
-    botonSi.textContent = 'Sí';
-    botonSi.onclick = function() {
-        confirmarCompraDirect(totalFormateado);
-    };
-    
-    var botonNo = document.createElement('button');
-    botonNo.className = 'alert-btn cancel';
-    botonNo.textContent = 'No';
-    botonNo.onclick = function() {
-        closeAlert();
-    };
-    
-    contenedorBotones.appendChild(botonSi);
-    contenedorBotones.appendChild(botonNo);
-    contenidoAlerta.appendChild(contenedorBotones);
-    
-    ventana.style.display = 'block';
-}
-
-// confirmar compra directa
-function confirmarCompraDirect(totalFormateado) {
-    // cerrar la confirmacion
-    closeAlert();
-    
-    // limpiar carrito y cerrar
-    limpiarTodoElCarrito();
-    closeBtn();
-    
-    // mostrar compra exitosa despues de un momento
-    setTimeout(function() {
-        window.showAlert('success', 'Compra Exitosa!', 'Gracias por tu compra de $' + totalFormateado);
-    }, 300);
+    // usar sweetalert para confirmacion
+    Swal.fire({
+        title: '¿Confirmar compra?',
+        text: `Total a pagar: $${totalFormateado}`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#667eea',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Sí, comprar',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            procesarCompra(totalFormateado);
+        }
+    });
 }
 
 // procesar compra confirmada
@@ -335,8 +319,13 @@ function procesarCompra(totalFormateado) {
     closeBtn();
     
     // luego mostrar confirmacion de compra exitosa
-    setTimeout(function() {
-        window.showAlert('success', 'Compra Exitosa!', 'Gracias por tu compra de $' + totalFormateado);
+    setTimeout(() => {
+        Swal.fire({
+            icon: 'success',
+            title: 'Compra Exitosa!',
+            text: `Gracias por tu compra de $${totalFormateado}`,
+            confirmButtonColor: '#667eea'
+        });
     }, 300);
 }
 

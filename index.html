@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulador de Perfumes</title>
     <link rel="stylesheet" href="./css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
 </head>
 <body>
@@ -15,20 +16,20 @@
             </div>
             <div class="header-actions">
                 <div class="carrito-section">
-                    <div class="cart-icon" onclick="showCart(this)">
+                    <div class="cart-icon" id="cart-icon">
                         CARRITO
                     </div>
                     <p class="count-product">0</p>
                 </div>
             </div>
             <div class="productos-carrito" id="productos-id">
-                <p class="close-btn" onclick="closeBtn()">X</p>
+                <p class="close-btn" id="close-btn">X</p>
                 <h3>Carrito de Compras</h3>
                 <div class="card-items">
                 </div>
                 <h2>Total: $<strong class="price-total">0</strong></h2>
-                <button onclick="limpiarTodoElCarrito()" class="btn-limpiar">Limpiar Carrito</button>
-                <button onclick="finalizarCompra()" class="btn-finalizar">Finalizar Compra</button>
+                <button id="btn-limpiar" class="btn-limpiar">Limpiar Carrito</button>
+                <button id="btn-finalizar" class="btn-finalizar">Finalizar Compra</button>
             </div>
         </div>
     </header>
@@ -41,7 +42,7 @@
             </div>
             <h3 id="alertTitle">Título</h3>
             <p id="alertMessage">Mensaje</p>
-            <button onclick="closeAlert()" class="alert-btn">OK</button>
+            <button id="alert-btn" class="alert-btn">OK</button>
         </div>
     </div>
 
@@ -55,7 +56,7 @@
         </section>
         
         <div class="productos">
-            <!-- Los productos se cargan dinamicamente desde JavaScript -->
+            <!-- Los productos se cargan desde JavaScript -->
         </div>
     </section>
 

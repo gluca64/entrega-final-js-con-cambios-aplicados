@@ -7,9 +7,9 @@ function guardarCarrito() {
 
 // cargar carrito guardado
 function cargarCarrito() {
-    var carritoGuardado = localStorage.getItem('carritoCompras');
-    var totalGuardado = localStorage.getItem('totalCarrito');
-    var cantidadGuardada = localStorage.getItem('cantidadCarrito');
+    const carritoGuardado = localStorage.getItem('carritoCompras');
+    const totalGuardado = localStorage.getItem('totalCarrito');
+    const cantidadGuardada = localStorage.getItem('cantidadCarrito');
     
     if (carritoGuardado) {
         perfumes = JSON.parse(carritoGuardado);
@@ -17,8 +17,8 @@ function cargarCarrito() {
         cantidad = parseInt(cantidadGuardada) || 0;
         
         // revisar que tengan imagenes
-        for (var i = 0; i < perfumes.length; i++) {
-            var productoCompleto = buscarProducto(perfumes[i].id);
+        for (let i = 0; i < perfumes.length; i++) {
+            const productoCompleto = buscarProducto(perfumes[i].id);
             if (productoCompleto) {
                 perfumes[i].imagen = productoCompleto.imagen;
             }
